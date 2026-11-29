@@ -1,4 +1,4 @@
 allprojects {
-    group = "org.example"
+    group = "ru.itmo.pirsbd.zarubin"
     version = "1.0-SNAPSHOT"
 }
