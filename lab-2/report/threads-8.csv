@@ -1,0 +1,5 @@
+"Benchmark","Mode","Threads","Samples","Score","Score Error (99,9%)","Unit","Param: implementation"
+"stack.StackBenchmark.pushPop","thrpt",8,10,"51784994,877708","29857776,239296","ops/s",Synchronized
+"stack.StackBenchmark.pushPop","thrpt",8,10,"5403719,072224","361489,828839","ops/s",Treiber
+"stack.StackBenchmark.readMostly","thrpt",8,10,"122410668,163274","12189246,161308","ops/s",Synchronized
+"stack.StackBenchmark.readMostly","thrpt",8,10,"27487458,465185","1424562,680932","ops/s",Treiber

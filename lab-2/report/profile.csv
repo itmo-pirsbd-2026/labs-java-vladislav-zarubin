@@ -1,0 +1,13 @@
+"Benchmark","Mode","Threads","Samples","Score","Score Error (99,9%)","Unit","Param: implementation"
+"stack.StackBenchmark.pushPop","thrpt",8,5,"75608524,942722","72339085,327997","ops/s",Synchronized
+"stack.StackBenchmark.pushPop:gc.alloc.rate","thrpt",8,5,"807,201131","692,363585","MB/sec",Synchronized
+"stack.StackBenchmark.pushPop:gc.alloc.rate.norm","thrpt",8,5,"12,038642","0,301106","B/op",Synchronized
+"stack.StackBenchmark.pushPop:gc.count","thrpt",8,5,"14,000000",NaN,"counts",Synchronized
+"stack.StackBenchmark.pushPop:gc.time","thrpt",8,5,"15,000000",NaN,"ms",Synchronized
+"stack.StackBenchmark.pushPop:jfr","thrpt",8,1,NaN,NaN,"---",Synchronized
+"stack.StackBenchmark.pushPop","thrpt",8,5,"6934954,124022","1287355,581892","ops/s",Treiber
+"stack.StackBenchmark.pushPop:gc.alloc.rate","thrpt",8,5,"410,332662","130,457938","MB/sec",Treiber
+"stack.StackBenchmark.pushPop:gc.alloc.rate.norm","thrpt",8,5,"65,820043","11,872308","B/op",Treiber
+"stack.StackBenchmark.pushPop:gc.count","thrpt",8,5,"7,000000",NaN,"counts",Treiber
+"stack.StackBenchmark.pushPop:gc.time","thrpt",8,5,"9,000000",NaN,"ms",Treiber
+"stack.StackBenchmark.pushPop:jfr","thrpt",8,1,NaN,NaN,"---",Treiber
