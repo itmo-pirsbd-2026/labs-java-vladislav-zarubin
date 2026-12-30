@@ -11,32 +11,32 @@
 Чтобы проверить обе реализации стека, были написаны тесты. Запуск через Gradle.
 
 ```sh
-./gradlew :lab-2:test --rerun-tasks
+./gradlew :lab-2-concurrency:test --rerun-tasks
 ```
 
-Отчёт сохраняется в `lab-2/build/reports/tests/test/index.html`.
+Отчёт сохраняется в `lab-2-concurrency/build/reports/tests/test/index.html`.
 
 ### Замеры JMH
 
-Каждая команда запускает оба сценария для двух реализаций. Количество потоков задаёт параметр `-t`. Команды запускаются по очереди и перезаписывают соответствующие CSV в `lab-2/report`.
+Каждая команда запускает оба сценария для двух реализаций. Количество потоков задаёт параметр `-t`. Команды запускаются по очереди и перезаписывают соответствующие CSV в `lab-2-concurrency/report`.
 
 ```sh
-mkdir -p lab-2/report
-./gradlew -q :lab-2:jmh --args="StackBenchmark -t 1 -foe true -rf csv -rff lab-2/report/threads-1.csv"
-./gradlew -q :lab-2:jmh --args="StackBenchmark -t 2 -foe true -rf csv -rff lab-2/report/threads-2.csv"
-./gradlew -q :lab-2:jmh --args="StackBenchmark -t 4 -foe true -rf csv -rff lab-2/report/threads-4.csv"
-./gradlew -q :lab-2:jmh --args="StackBenchmark -t 8 -foe true -rf csv -rff lab-2/report/threads-8.csv"
-./gradlew -q :lab-2:jmh --args="StackBenchmark -t 16 -foe true -rf csv -rff lab-2/report/threads-16.csv"
+mkdir -p lab-2-concurrency/report
+./gradlew -q :lab-2-concurrency:jmh --args="StackBenchmark -t 1 -foe true -rf csv -rff lab-2-concurrency/report/threads-1.csv"
+./gradlew -q :lab-2-concurrency:jmh --args="StackBenchmark -t 2 -foe true -rf csv -rff lab-2-concurrency/report/threads-2.csv"
+./gradlew -q :lab-2-concurrency:jmh --args="StackBenchmark -t 4 -foe true -rf csv -rff lab-2-concurrency/report/threads-4.csv"
+./gradlew -q :lab-2-concurrency:jmh --args="StackBenchmark -t 8 -foe true -rf csv -rff lab-2-concurrency/report/threads-8.csv"
+./gradlew -q :lab-2-concurrency:jmh --args="StackBenchmark -t 16 -foe true -rf csv -rff lab-2-concurrency/report/threads-16.csv"
 ```
 
 ### Профилирование на 8 потоках
 
 ```sh
-mkdir -p lab-2/report lab-2/build/jfr
-./gradlew -q :lab-2:jmh --args="StackBenchmark.pushPop -t 8 -f 1 -wi 3 -i 5 -r 1s -prof gc -prof jfr:dir=lab-2/build/jfr;configName=profile -foe true -rf csv -rff lab-2/report/profile.csv"
+mkdir -p lab-2-concurrency/report lab-2-concurrency/build/jfr
+./gradlew -q :lab-2-concurrency:jmh --args="StackBenchmark.pushPop -t 8 -f 1 -wi 3 -i 5 -r 1s -prof gc -prof jfr:dir=lab-2-concurrency/build/jfr;configName=profile -foe true -rf csv -rff lab-2-concurrency/report/profile.csv"
 ```
 
-Статистика GC сохраняется в `lab-2/report/profile.csv`, записи JFR - в `lab-2/build/jfr`.
+Статистика GC сохраняется в `lab-2-concurrency/report/profile.csv`, записи JFR - в `lab-2-concurrency/build/jfr`.
 
 ## Реализация
 
@@ -84,7 +84,7 @@ Apple M4, 10 ядер, OpenJDK 25.0.2, JMH 1.37. Для каждой комби�
 
 В обеих записях JFR события `jdk.ObjectAllocationSample` показывают создание `stack.Node` в методе `push`. В версии с монитором на одно добавление создаётся один узел. В стеке Трайбера узел создаётся внутри цикла. Если другой поток изменил вершину и CAS не прошёл, следующая попытка создаёт ещё один узел. Это объясняет, откуда могут взяться дополнительные выделения памяти. Число неудачных CAS отдельно не измерялось.
 
-Записи лежат в `lab-2/build/jfr` до очистки сборки
+Записи лежат в `lab-2-concurrency/build/jfr` до очистки сборки
 
 ## Выводы
 
